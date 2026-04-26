@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Stock Market Analysis</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="stylesheet" href="./style.css">
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;600;700&family=Syne:wght@400;600;800&display=swap" rel="stylesheet" />
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+  </head>
+  <body>
+    <header class="app-header">
+      <div class="header-logo">
+        <span class="logo-icon">◈</span>
+        <span class="logo-text">PORTF<span class="accent">OL</span>IO</span>
+      </div>
+      <div class="header-tagline">Real-Time Stock Analysis Dashboard</div>
+    </header>
+
+    <main class="app-layout">
+      <!-- LEFT: Stock List Section -->
+      <aside class="list-section" id="listSection">
+        <div class="section-label">YOUR PORTFOLIO</div>
+        <div class="stock-list" id="stockList">
+          <div class="loading-state">
+            <div class="spinner"></div>
+            <span>Loading stocks…</span>
+          </div>
+        </div>
+      </aside>
+
+      <!-- CENTER + BOTTOM: Chart + Details -->
+      <div class="main-content">
+        <!-- Chart Section -->
+        <section class="chart-section">
+          <div class="chart-header">
+            <div class="chart-stock-name" id="chartTitle">Select a stock</div>
+            <div class="range-buttons" id="rangeButtons">
+              <button class="range-btn active" data-range="1month">1month</button>
+              <button class="range-btn" data-range="3month">3month</button>
+              <button class="range-btn" data-range="1year">1year</button>
+              <button class="range-btn" data-range="5year">5year</button>
+            </div>
+          </div>
+
+          <div class="peak-low-bar">
+            <div class="peak-val">
+              <span class="pl-label">▲ PEAK</span>
+              <span class="pl-value" id="peakValue">—</span>
+            </div>
+            <div class="low-val">
+              <span class="pl-label">▼ LOW</span>
+              <span class="pl-value" id="lowValue">—</span>
+            </div>
+          </div>
+
+          <div class="chart-wrapper">
+            <canvas id="stockChart"></canvas>
+            <div class="chart-empty" id="chartEmpty">
+              <span class="empty-icon">📈</span>
+              <span>Click a stock from the list to view its chart</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- Detail Section -->
+        <section class="detail-section" id="detailSection">
+          <div class="detail-empty" id="detailEmpty">
+            <span>Select a stock to view details</span>
+          </div>
+          <div class="detail-content" id="detailContent" style="display: none">
+            <div class="detail-grid">
+              <div class="detail-card">
+                <div class="dc-label">STOCK</div>
+                <div class="dc-value" id="detailName">—</div>
+              </div>
+              <div class="detail-card">
+                <div class="dc-label">BOOK VALUE</div>
+                <div class="dc-value" id="detailBookValue">—</div>
+              </div>
+              <div class="detail-card">
+                <div class="dc-label">PROFIT</div>
+                <div class="dc-value" id="detailProfit">—</div>
+              </div>
+            </div>
+            <div class="detail-summary-box">
+              <div class="ds-label">SUMMARY</div>
+              <p class="ds-text" id="detailSummary">—</p>
+            </div>
+          </div>
+        </section>
+      </div>
+    </main>
+
+
+
+
+    <script src="./script.js"></script>
+  </body>
+</html>
